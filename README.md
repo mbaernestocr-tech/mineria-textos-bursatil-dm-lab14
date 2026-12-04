@@ -91,8 +91,9 @@ En [`datos/`](datos/), con el prefijo `26.12.04.`; los notebooks los leen de aqu
 | `G5_recomendacion_consolidada.csv`, `G5_historial_senal_texto.csv` | Recomendación con cuatro señales e historial de la señal |
 | `G5_reporte_diversificacion.csv`, `G5_reporte_carteras.json` | Métricas de clustering de las cuatro carteras (referencia de Python) |
 | `carteras_clustering_entrada.json` | Correlación, covarianza anual y pesos de las cuatro carteras que recibe el módulo de clustering |
+| `stocktwits_mensajes_26_activos.csv` | 2 701 mensajes públicos de StockTwits (id, activo, texto, etiqueta del autor y fecha; sin nombres de usuario), 652 con etiqueta Bullish/Bearish: son la verdad de referencia de G3 y G4 |
 
-**No se incluyen los mensajes de StockTwits** (son de terceros y sus condiciones de uso restringen la redistribución). Los notebooks G3 y G4 los necesitan: se regeneran con `scripts/ampliar_stocktwits.py` (API pública, solo lectura) o los entrega el docente. Los resultados derivados sí están en `datos/` y en los notebooks ya ejecutados.
+Los mensajes son de terceros y se incluyen solo con fines educativos; se pueden regenerar con `scripts/ampliar_stocktwits.py`. Con este archivo en `datos/`, G3 y G4 corren en Colab sin pasos adicionales.
 
 ## Prompts ESLBHP
 
