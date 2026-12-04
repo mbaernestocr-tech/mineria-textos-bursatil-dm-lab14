@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minería de textos para Investing AI — Laboratorio 14 (DM 2026-II)</title><link rel="stylesheet" href="css/estilo.css"></head>
+<body><main id="contenido">
+<h1>Minería de textos para Investing AI</h1>
+<p>Laboratorio 14 del curso de Minería de Datos (FISI-UNMSM, 2026-II). Cuatro páginas con <strong>datos reales del 4 de diciembre de 2026</strong> que muestran cómo se arma una <strong>señal de texto</strong> (probabilidad de 0 a 1) para el sistema <em>Investing AI</em> y cómo se compara la <strong>diversificación de las carteras</strong> con clustering.</p>
+<div class="tarjetas">
+ <a class="tarjeta c1" href="noticias.html"><strong>1 · Noticias y calidad</strong>2 166 documentos de 8 fuentes (CNBC cuenta con dos canales RSS) sobre 26 activos: cobertura, fuentes y repetición por activo, con buscador de titulares.</a>
+ <a class="tarjeta c2" href="sentimiento.html"><strong>2 · Sentimiento</strong>VADER, Loughran-McDonald, FinBERT y un LLM libre contra 551 mensajes con etiqueta real; promedio por activo con su error.</a>
+ <a class="tarjeta c3" href="senal-texto.html"><strong>3 · Señal de texto</strong>Probabilidad por activo, calibración, recomendación con cuatro señales y prueba contra el azar.</a>
+ <a class="tarjeta c4" href="clustering.html"><strong>4 · Clustering de carteras</strong>Elija una cartera, pulse <em>Enviar</em> y obtenga el reporte con métricas e interpretación; compare las cuatro carteras del sistema.</a>
+</div>
+<h2>Qué hay que saber antes de usarlo</h2>
+<div class="aviso"><strong>No es asesoría de inversión.</strong> La clasificación del sistema es solo <strong>SUBE</strong> o <strong>BAJA</strong> y hoy las 26 recomendaciones son SUBE. La señal de texto <strong>no cambió ninguna</strong> y la prueba de permutación dio lo mismo que el azar: es un <strong>modulador de confianza</strong>, no un predictor demostrado.</div>
+<div class="nota"><strong>Foto, no tablero en vivo.</strong> Los datos van incrustados en las páginas (sin servidores ni librerías externas) y también están en la carpeta <code>datos/</code> del repositorio. Los cálculos del clustering se hacen en su navegador con JavaScript y reproducen los de Python (verificado en las cuatro carteras).</div>
+<h2>Más material</h2>
+<ul>
+<li><a href="https://github.com/mbaernestocr-tech/mineria-textos-bursatil-dm-lab14">Repositorio con notebooks ejecutados, guías y presentación en PDF, diagramas UML, prompts y datos</a>.</li>
+<li><a href="https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base">Línea base Investing AI</a> sobre la que se construye el trabajo grupal.</li>
+</ul>
+</main><script src="js/comun.js"></script><script>Comun.menu("index.html");</script></body></html>

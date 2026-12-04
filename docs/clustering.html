@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clustering de carteras — Investing AI, minería de textos</title><link rel="stylesheet" href="css/estilo.css"></head>
+<body><main id="contenido">
+<h1>Módulo de clustering de carteras</h1>
+<p>Las carteras que genera el sistema (<strong>Conservador, Moderado, Agresivo</strong> y la de <strong>Markowitz de máximo Sharpe</strong>) se pueden <strong>enviar</strong> a este módulo. El módulo agrupa los activos por correlación (distancia √(0,5·(1−ρ)), enlace promedio) y entrega un reporte con métricas e interpretación. Es el mismo método de la Guía 5 y del Tema 9.</p>
+<div class="aviso"><strong>No es asesoría de inversión.</strong> El reporte describe cuán diversificada está una cartera <em>según la correlación histórica</em>; no dice si conviene comprarla.</div>
+
+<h2>1 · Elija qué enviar</h2>
+<fieldset><legend>Cartera del sistema</legend><div class="fila" id="opciones" role="radiogroup" aria-label="Cartera a enviar"></div></fieldset>
+<details><summary><strong>O arme una cartera propia</strong> (marque activos; los pesos se normalizan a 100 %)</summary>
+<div class="cuadricula-activos" id="propia"></div>
+<div class="fila"><button class="terciario" id="b-propia">Usar mi cartera</button><span id="msg-propia" aria-live="polite"></span></div></details>
+<div class="fila"><label for="corte"><strong>Corte del árbol</strong> (distancia): <output id="corte-v">0,50</output></label><input type="range" id="corte" min="0.2" max="0.9" step="0.05" value="0.5"><span class="leyenda">0,50 ≈ correlación 0,5. Más bajo = grupos más estrictos.</span></div>
+<div class="fila"><button class="primario" id="b-enviar">Enviar al módulo de clustering</button><button class="secundario" id="b-comparar">Comparar las 4 carteras</button></div>
+
+<section id="reporte" aria-live="polite" tabindex="-1"></section>
+<section id="comparacion"></section>
+</main>
+<script src="js/comun.js"></script><script src="js/datos_carteras.js"></script><script src="js/clustering_core.js"></script><script src="js/clustering.js"></script></body></html>

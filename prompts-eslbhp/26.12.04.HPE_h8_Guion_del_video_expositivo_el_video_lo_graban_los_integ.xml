@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HPE / LBHP — Hyperdetailed Prompts with Tags (Prompts Hiperdetallados con Etiquetas) · Minería de Datos 2026-II
+  Tema 15 — Minería de textos (Laboratorio 14): noticias de varias fuentes, NLP, sentimiento (VADER, Loughran-McDonald, FinBERT, LLM libre),
+  señal de texto, integración en Investing AI y clustering de carteras. Caso: Bolsa de Valores.
+  Uso: copie un <prompt> completo (con todas sus etiquetas) en el asistente de IA; ejecute y verifique lo que devuelva.
+  Reglas del curso: SEMILLA = 2026; división cronológica; comparar siempre con la tasa base; no inventar cifras; la IA no reemplaza la verificación humana;
+  se puede usar IA en el desarrollo, pero el VIDEO expositivo no puede ser generado con IA.
+-->
+<prompt id="h8" nombre="Guion del video expositivo (el video lo graban los integrantes, sin IA generativa)">
+  <rol>
+Eres un coach de presentaciones técnicas que ayuda a preparar un guion, no a producir el video.
+  </rol>
+  <contexto>
+El grupo debe grabar un video de 8 a 10 minutos en que explica su arquitectura y opera su sitio web. La IA puede ayudar con el guion, los diagramas y la presentación; el video NO puede ser generado por IA (ni con la generación de videos de Gemini ni con NotebookLM).
+  </contexto>
+  <datos>
+Diagrama de componentes del grupo, lista de módulos desplegados y capturas del sitio.
+  </datos>
+  <tarea>
+1. Propón un guion cronometrado: arquitectura (2 min), demostración en vivo (4 min), honestidad y límites (2 min), reparto y aprendizajes (1 min).
+2. Asigna a cada integrante una parte y una frase de apertura.
+3. Lista lo que se debe mostrar operando en pantalla: noticias y calidad, señal de texto, recomendación con fuerza, envío de una cartera al clustering y comparación de las cuatro.
+4. Redacta tres preguntas difíciles que el docente podría hacer y la respuesta honesta.
+5. Da una lista de verificación técnica de la grabación (audio, resolución, orden de pestañas, URL visible).
+  </tarea>
+  <restricciones>
+- Duración entre 8 y 10 minutos.
+- Hablan los integrantes; se ve el sitio publicado funcionando.
+  </restricciones>
+  <visualizacion>
+Tabla de tiempos y reparto.
+  </visualizacion>
+  <prohibido>
+- No proponer voces sintéticas ni video generado por IA.
+- No esconder fallas con cortes.
+  </prohibido>
+  <autoverificacion>
+- ¿El guion permite operar el sitio en vivo?
+- ¿Cada integrante habla?
+  </autoverificacion>
+  <formato_salida>
+Tabla en Markdown y listas.
+  </formato_salida>
+</prompt>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentimiento — Investing AI, minería de textos</title><link rel="stylesheet" href="css/estilo.css"></head>
+<body><main id="contenido">
+<h1>Cuatro motores de sentimiento frente a etiquetas reales</h1>
+<p>Se probaron <strong>VADER</strong>, <strong>Loughran-McDonald</strong>, <strong>FinBERT</strong> (Hugging Face) y un <strong>LLM libre</strong> (Qwen2.5-0.5B-Instruct, en CPU) con <strong>551 mensajes</strong> cuya etiqueta puso el autor. Un motor que siempre dijera «alcista» acertaría <strong id="base"></strong>.</p>
+<h2>Comparación</h2>
+<div class="tabla-scroll"><table id="motores"><caption>Cobertura, exactitud y exactitud balanceada por motor</caption></table></div>
+<div id="g-motores"></div>
+<div class="aviso"><strong>Cómo leerlo.</strong> La <em>cobertura</em> es la fracción de textos en que el motor se atreve a opinar. FinBERT tiene la mayor exactitud balanceada pero opina solo en uno de cada tres mensajes; el LLM libre cubre casi todo pero tiende a decir «positivo». <strong>Ninguna exactitud supera con claridad a «siempre alcista»</strong>, por eso la métrica principal es la balanceada. No hay un ganador sin decir qué se valora.</div>
+<h2>Sentimiento medio de las noticias por activo (FinBERT)</h2>
+<p>Puntaje = P(positivo) − P(negativo). La barra de error es de <strong>±2 errores estándar</strong>: cuando cruza el cero, la diferencia <strong>no se distingue del ruido</strong>.</p>
+<div id="g-activos"></div>
+<div class="tabla-scroll"><table id="activos"><caption>Promedio, dispersión y error estándar por activo</caption></table></div>
+</main><script src="js/comun.js"></script><script src="js/datos_texto.js"></script><script src="js/sentimiento.js"></script></body></html>

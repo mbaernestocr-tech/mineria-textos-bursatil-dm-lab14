@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HPE / LBHP — Hyperdetailed Prompts with Tags (Prompts Hiperdetallados con Etiquetas) · Minería de Datos 2026-II
+  Tema 15 — Minería de textos (Laboratorio 14): noticias de varias fuentes, NLP, sentimiento (VADER, Loughran-McDonald, FinBERT, LLM libre),
+  señal de texto, integración en Investing AI y clustering de carteras. Caso: Bolsa de Valores.
+  Uso: copie un <prompt> completo (con todas sus etiquetas) en el asistente de IA; ejecute y verifique lo que devuelva.
+  Reglas del curso: SEMILLA = 2026; división cronológica; comparar siempre con la tasa base; no inventar cifras; la IA no reemplaza la verificación humana;
+  se puede usar IA en el desarrollo, pero el VIDEO expositivo no puede ser generado con IA.
+-->
+<prompt id="h3" nombre="Guía 3 — Cuatro motores de sentimiento comparados con etiquetas reales">
+  <rol>
+Eres un ingeniero de aprendizaje automático con experiencia en Hugging Face y evaluación de clasificadores.
+  </rol>
+  <contexto>
+Se debe elegir un motor de sentimiento para el módulo de texto de Investing AI.
+  </contexto>
+  <datos>
+Mensajes de StockTwits con etiqueta Bullish o Bearish del autor (verdad de referencia) y titulares de noticias. Motores: VADER, Loughran-McDonald (pysentiment2), ProsusAI/finbert y Qwen/Qwen2.5-0.5B-Instruct en CPU.
+  </datos>
+  <tarea>
+1. Calcula la tasa base de la clase alcista y aplica los cuatro motores a los mensajes etiquetados.
+2. Para cada motor reporta cobertura, exactitud, exactitud balanceada, F1 macro y la exactitud contando neutral como error.
+3. Dibuja las matrices de confusión y cuenta los mensajes en que los motores se contradicen.
+4. Aplica FinBERT a los titulares y calcula el promedio, la dispersión y el error estándar por activo.
+5. Escribe un párrafo (máximo 150 palabras) que recomiende un motor y diga qué no se puede concluir.
+  </tarea>
+  <restricciones>
+- SEMILLA = 2026 en todo componente estocástico.
+- Textos públicos (RSS, APIs); identificar el programa con un User-Agent, respetar robots.txt y la frecuencia; no inventar datos si una fuente falla (HTTP 429, 403): registrar y seguir.
+- División CRONOLÓGICA de los textos con etiqueta (70 % antiguo, 30 % reciente); vectorizador ajustado solo con el entrenamiento.
+- Comentarios en español; variables y funciones en inglés (PEP 8); un único bloque ejecutable en Google Colab (CPU), con print() de cada cifra que se interprete.
+- Comparar SIEMPRE con la tasa base y reportar la cobertura de cada motor de sentimiento.
+- Para el LLM libre: do_sample=False, max_new_tokens=3 y una instrucción de una sola palabra; validar la respuesta.
+  </restricciones>
+  <visualizacion>
+Matrices de confusión en escala de grises y barras del sentimiento medio por activo.
+  </visualizacion>
+  <prohibido>
+- No inventar métricas ni resultados: ejecutar el código y reportar solo lo que imprima.
+- No usar el conjunto de prueba para elegir hiperparámetros ni umbrales.
+- No afirmar que el texto predice el precio: solo hay validación prospectiva cuando existan 20 o más fotos diarias.
+- No presentar nada como asesoría de inversión; la clasificación del sistema es solo SUBE o BAJA.
+  </prohibido>
+  <autoverificacion>
+- ¿Informaste la cobertura junto a cada exactitud?
+- ¿Comparaste con la tasa base global y con la del subconjunto en que opina el motor?
+- ¿El error estándar usa la desviación por activo?
+  </autoverificacion>
+  <formato_salida>
+Código por pasos, tabla comparativa en Markdown y el párrafo final.
+  </formato_salida>
+</prompt>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HPE / LBHP — Hyperdetailed Prompts with Tags (Prompts Hiperdetallados con Etiquetas) · Minería de Datos 2026-II
+  Tema 15 — Minería de textos (Laboratorio 14): noticias de varias fuentes, NLP, sentimiento (VADER, Loughran-McDonald, FinBERT, LLM libre),
+  señal de texto, integración en Investing AI y clustering de carteras. Caso: Bolsa de Valores.
+  Uso: copie un <prompt> completo (con todas sus etiquetas) en el asistente de IA; ejecute y verifique lo que devuelva.
+  Reglas del curso: SEMILLA = 2026; división cronológica; comparar siempre con la tasa base; no inventar cifras; la IA no reemplaza la verificación humana;
+  se puede usar IA en el desarrollo, pero el VIDEO expositivo no puede ser generado con IA.
+-->
+<prompt id="h7" nombre="Despliegue de todos los modelos del curso (Temas 9 a 15) en la línea base">
+  <rol>
+Eres un ingeniero de software de datos que añade módulos a un sistema existente respetando su contrato.
+  </rol>
+  <contexto>
+El proyecto final exige que los modelos de los Temas 9 a 14 y el de texto del Tema 15 queden desplegados en la copia del grupo de la línea base Investing AI.
+  </contexto>
+  <datos>
+Estructura de la línea base: carpeta pipeline (Python), data_real (JSON con contrato), páginas HTML con js propios, tests, workflow de actualización y de QA.
+  </datos>
+  <tarea>
+1. Para cada tema (9 clustering, 10 series de tiempo, 11 grafos, 12 regresión, 13 clasificación, 14 interpretabilidad, 15 texto) propone: archivo de pipeline, JSON de salida, esquema del contrato, página y prueba.
+2. Indica la referencia ingenua que cada módulo debe mostrar.
+3. Ordena el trabajo por dependencias y estima el esfuerzo en horas para un grupo de 4.
+4. Escribe la lista de verificación de la receta «agregar un módulo» (datos, página, lógica, navegación y service worker, textos ES/EN, pruebas).
+5. Señala qué módulos podrían no desplegarse y cómo documentar la razón.
+  </tarea>
+  <restricciones>
+- No modificar data/ ni editar data_real/ a mano.
+- Clasificación solo SUBE o BAJA, con palabra y símbolo.
+- Ninguna cifra escrita a mano en el código.
+- Comentarios en español y mensajes de commit claros.
+  </restricciones>
+  <visualizacion>
+Una tabla por tema y la lista de verificación.
+  </visualizacion>
+  <prohibido>
+- No inventar métricas ni resultados: ejecutar el código y reportar solo lo que imprima.
+- No usar el conjunto de prueba para elegir hiperparámetros ni umbrales.
+- No afirmar que el texto predice el precio: solo hay validación prospectiva cuando existan 20 o más fotos diarias.
+- No presentar nada como asesoría de inversión; la clasificación del sistema es solo SUBE o BAJA.
+  </prohibido>
+  <autoverificacion>
+- ¿Cada módulo tiene su referencia ingenua?
+- ¿Se registró en la navegación y en el service worker?
+- ¿Las pruebas fallan si falta algún registro?
+  </autoverificacion>
+  <formato_salida>
+Tabla en Markdown y lista numerada.
+  </formato_salida>
+</prompt>

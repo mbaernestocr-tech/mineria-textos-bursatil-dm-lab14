@@ -1,0 +1,136 @@
+@startuml
+' =============================================
+' DIAGRAMA DE ACTIVIDADES - BATD
+' =============================================
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing true
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+skinparam ArrowColor darkgreen
+
+skinparam activity {
+    BackgroundColor #85C1E9
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 13
+}
+
+skinparam activityDiamond {
+    BackgroundColor #F7DC6F
+    BorderColor #5D6D7E
+    FontColor black
+    FontStyle bold
+}
+
+skinparam noteBackgroundColor #FFFFCC
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+skinparam partition {
+    BackgroundColor #FBFCFC
+    BorderColor #5D6D7E
+    FontColor black
+    FontStyle bold
+}
+
+
+skinparam shadowing false
+skinparam BackgroundColor white
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam defaultFontColor black
+skinparam roundcorner 6
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceLifeLineBackgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceBoxBackgroundColor white
+skinparam SequenceBoxBorderColor black
+skinparam SequenceMessageAlignment left
+skinparam PackageBackgroundColor white
+skinparam PackageBorderColor black
+skinparam PackageFontColor black
+skinparam ComponentBackgroundColor white
+skinparam ComponentBorderColor black
+skinparam ComponentFontColor black
+skinparam CloudBackgroundColor white
+skinparam CloudBorderColor black
+skinparam CloudFontColor black
+skinparam FileBackgroundColor white
+skinparam FileBorderColor black
+skinparam FileFontColor black
+skinparam ClassBackgroundColor white
+skinparam ClassBorderColor black
+skinparam ClassFontColor black
+skinparam RectangleBackgroundColor white
+skinparam RectangleBorderColor black
+skinparam RectangleFontColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+skinparam UseCaseBackgroundColor white
+skinparam UseCaseBorderColor black
+skinparam UseCaseFontColor black
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ActivityBackgroundColor white
+skinparam ActivityBorderColor black
+skinparam ActivityFontColor black
+skinparam DatabaseBackgroundColor white
+skinparam DatabaseBorderColor black
+skinparam DatabaseFontColor black
+skinparam NodeBackgroundColor white
+skinparam NodeBorderColor black
+skinparam NodeFontColor black
+skinparam InterfaceBackgroundColor white
+skinparam InterfaceBorderColor black
+skinparam InterfaceFontColor black
+skinparam PartitionBackgroundColor white
+skinparam PartitionBorderColor black
+skinparam PartitionFontColor black
+skinparam SwimlaneBackgroundColor white
+skinparam SwimlaneBorderColor black
+skinparam SwimlaneFontColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam NoteFontColor black
+skinparam FrameBackgroundColor white
+skinparam FrameBorderColor black
+skinparam FrameFontColor black
+skinparam FolderBackgroundColor white
+skinparam FolderBorderColor black
+skinparam FolderFontColor black
+skinparam ActivityDiamondBackgroundColor white
+skinparam ActivityDiamondBorderColor black
+skinparam ActivityBarColor black
+skinparam ActorBorderColor black
+skinparam ClassAttributeIconSize 0
+title Actividades — Misión 1: Módulo de noticias de varias fuentes
+
+start
+:Elegir al menos 5 fuentes\n(RSS y APIs públicas);
+:Escribir consultas con variantes\ndel nombre de cada activo;
+:Extraer y guardar enlace y fecha;
+if (¿La fuente responde\ncon error 429 o 403?) then (sí)
+    :Esperar, reducir la frecuencia\no descartarla y documentarlo;
+else (no)
+    :Continuar;
+endif
+:Deduplicar por título normalizado;
+:Medir cobertura por activo y por fuente;
+:Escribir el CSV con el contrato\nde columnas;
+stop
+
+@enduml

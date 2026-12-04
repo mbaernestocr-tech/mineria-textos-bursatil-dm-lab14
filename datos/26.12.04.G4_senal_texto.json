@@ -1,0 +1,176 @@
+{
+ "fecha": "2026-12-04",
+ "descripcion": "Señal de texto: P(alcista) por activo a partir de noticias, foros y mensajes (clasificador supervisado con etiquetas de StockTwits).",
+ "modelo": {
+  "tipo": "regresion logistica",
+  "caracteristicas": "TF-IDF",
+  "entrenamiento_mensajes": 551,
+  "division": "cronologica 70/30",
+  "encogimiento_K": 10,
+  "auc_prueba": 0.655,
+  "auc_ic95": [
+   0.57,
+   0.742
+  ],
+  "tasa_base_prueba": 0.458
+ },
+ "advertencia": "Señal débil si el IC del AUC incluye 0,5. No es asesoría de inversión. No hay aún validación prospectiva.",
+ "activos": {
+  "AAPL": {
+   "prob_texto": 0.548,
+   "n_docs": 96,
+   "n_fuentes": 5,
+   "confianza": "alta"
+  },
+  "AMZN": {
+   "prob_texto": 0.54,
+   "n_docs": 83,
+   "n_fuentes": 6,
+   "confianza": "alta"
+  },
+  "B": {
+   "prob_texto": 0.589,
+   "n_docs": 81,
+   "n_fuentes": 4,
+   "confianza": "alta"
+  },
+  "BHP": {
+   "prob_texto": 0.59,
+   "n_docs": 75,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "BVN": {
+   "prob_texto": 0.584,
+   "n_docs": 70,
+   "n_fuentes": 3,
+   "confianza": "media"
+  },
+  "EPU": {
+   "prob_texto": 0.568,
+   "n_docs": 62,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "FSM": {
+   "prob_texto": 0.589,
+   "n_docs": 81,
+   "n_fuentes": 4,
+   "confianza": "alta"
+  },
+  "GOOGL": {
+   "prob_texto": 0.549,
+   "n_docs": 85,
+   "n_fuentes": 5,
+   "confianza": "alta"
+  },
+  "META": {
+   "prob_texto": 0.542,
+   "n_docs": 97,
+   "n_fuentes": 5,
+   "confianza": "alta"
+  },
+  "MSFT": {
+   "prob_texto": 0.525,
+   "n_docs": 60,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "NVDA": {
+   "prob_texto": 0.558,
+   "n_docs": 119,
+   "n_fuentes": 8,
+   "confianza": "alta"
+  },
+  "QQQ": {
+   "prob_texto": 0.547,
+   "n_docs": 62,
+   "n_fuentes": 5,
+   "confianza": "media"
+  },
+  "SCCO": {
+   "prob_texto": 0.626,
+   "n_docs": 79,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "SPY": {
+   "prob_texto": 0.558,
+   "n_docs": 66,
+   "n_fuentes": 5,
+   "confianza": "media"
+  },
+  "TSLA": {
+   "prob_texto": 0.538,
+   "n_docs": 103,
+   "n_fuentes": 7,
+   "confianza": "alta"
+  },
+  "XLB": {
+   "prob_texto": 0.586,
+   "n_docs": 72,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLC": {
+   "prob_texto": 0.569,
+   "n_docs": 62,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLE": {
+   "prob_texto": 0.61,
+   "n_docs": 69,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLF": {
+   "prob_texto": 0.542,
+   "n_docs": 64,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLI": {
+   "prob_texto": 0.577,
+   "n_docs": 73,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLK": {
+   "prob_texto": 0.558,
+   "n_docs": 73,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLP": {
+   "prob_texto": 0.568,
+   "n_docs": 57,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLRE": {
+   "prob_texto": 0.601,
+   "n_docs": 52,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLU": {
+   "prob_texto": 0.582,
+   "n_docs": 68,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLV": {
+   "prob_texto": 0.586,
+   "n_docs": 77,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLY": {
+   "prob_texto": 0.58,
+   "n_docs": 74,
+   "n_fuentes": 4,
+   "confianza": "media"
+  }
+ }
+}

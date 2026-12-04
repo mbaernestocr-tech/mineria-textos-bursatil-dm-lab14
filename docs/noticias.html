@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noticias y calidad — Investing AI, minería de textos</title><link rel="stylesheet" href="css/estilo.css"></head>
+<body><main id="contenido">
+<h1>Noticias y calidad de la recolección</h1>
+<p>Foto del <strong>4-dic-2026</strong>: <span id="total"></span> documentos únicos. Una fuente puede fallar el día de la clase: ese día <strong>GDELT respondió HTTP 429</strong> y SEC EDGAR se omitió (exige un correo de contacto). Se documenta y se sigue.</p>
+<h2>Documentos por fuente</h2><div id="fuentes"></div>
+<h2>Calidad por activo</h2>
+<p class="nota">Un activo con <strong>pocos documentos, pocas fuentes y mucha repetición</strong> merece menos confianza. En la tabla, «baja confianza» = menos de 20 documentos de noticias y foros (los mensajes de redes sociales no se muestran aquí).</p>
+<div class="tabla-scroll"><table id="calidad"><caption>Documentos, fuentes, repetición y antigüedad por activo</caption></table></div>
+<h2>Buscador de titulares</h2>
+<div class="fila"><label>Activo <select id="f-tk"></select></label><label>Fuente <select id="f-fu"></select></label><label>Texto <input id="f-tx" type="search" placeholder="palabra del titular"></label><button class="secundario" id="b-ver">Buscar</button></div>
+<p id="cuenta" aria-live="polite"></p>
+<div class="tabla-scroll"><table id="lista"><caption>Titulares (máximo 100 por búsqueda)</caption><thead><tr><th>Fecha</th><th>Activo</th><th>Fuente</th><th>Titular</th></tr></thead><tbody></tbody></table></div>
+<p class="leyenda">Titulares de RSS públicos, con enlace a la fuente original. Los mensajes de StockTwits solo se usan agregados en el sitio.</p>
+</main><script src="js/comun.js"></script><script src="js/datos_noticias.js"></script><script src="js/noticias.js"></script></body></html>

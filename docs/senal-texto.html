@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Señal de texto — Investing AI, minería de textos</title><link rel="stylesheet" href="css/estilo.css"></head>
+<body><main id="contenido">
+<h1>Señal de texto y recomendación con cuatro señales</h1>
+<div class="aviso" id="advertencia"></div>
+<h2>Señal de texto por activo</h2>
+<p>Probabilidad de que el ánimo de lo escrito sea alcista, con <strong>encogimiento</strong> hacia 0,5 (K = 10). Se interpreta <strong>de forma relativa</strong> (qué activo está más alcista que el activo típico), no como «62 % de probabilidad de subir».</p>
+<div id="g-senal"></div>
+<h2>¿Es confiable la probabilidad? Calibración</h2>
+<div id="g-calib"></div>
+<p class="nota">La curva <strong>sube</strong> (el modelo ordena bien) pero queda <strong>bajo la diagonal</strong>: sobrestima lo alcista unos 10 puntos. Sirve para <strong>ordenar</strong>, no para apostar.</p>
+<h2>Recomendación consolidada</h2>
+<p>Regla: cada señal vota ▲ (sube) o ▼ (baja); <strong>SUBE</strong> con 3 o más votos, <strong>BAJA</strong> con 1 o menos y, con 2, decide la señal de los <strong>clasificadores</strong>. El texto vota ▲ si su probabilidad es mayor o igual que la mediana del universo.</p>
+<div class="fila"><label>Ordenar por <select id="orden"><option value="v">Votos a favor (mayor acuerdo primero)</option><option value="t">Activo</option><option value="p">Señal de texto</option></select></label></div>
+<div class="tabla-scroll"><table id="rec"><caption>Las cuatro señales por activo</caption></table></div>
+<h2>¿Aporta el texto? Prueba contra el azar</h2>
+<div class="ok" id="perm"></div>
+<div class="nota" id="valid"></div>
+</main><script src="js/comun.js"></script><script src="js/datos_texto.js"></script><script src="js/senal.js"></script></body></html>

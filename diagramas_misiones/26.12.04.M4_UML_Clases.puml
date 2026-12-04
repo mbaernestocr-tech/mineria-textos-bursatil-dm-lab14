@@ -1,0 +1,204 @@
+@startuml
+' =============================================
+' PROTOCOLO DE DIAGRAMA DE CLASES - BATD
+' =============================================
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam Padding 10
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing true
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+
+' --- NEGRITAS GLOBALES ---
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+
+' --- FLECHAS ---
+skinparam ArrowColor darkgreen
+skinparam ArrowFontStyle bold
+skinparam ArrowFontColor black
+
+' --- CLASE ---
+skinparam class {
+    BackgroundColor #85C1E9
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    AttributeFontColor black
+    AttributeFontSize 12
+    AttributeFontStyle plain
+    StereotypeFontColor #5D6D7E
+    StereotypeFontSize 11
+    StereotypeFontStyle italic
+    HeaderBackgroundColor #5DADE2
+    BorderThickness 2
+}
+
+' --- INTERFAZ ---
+skinparam interface {
+    BackgroundColor #AED6F1
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+
+' --- CLASE ABSTRACTA ---
+skinparam abstract {
+    BackgroundColor #AED6F1
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    HeaderBackgroundColor #85C1E9
+}
+
+' --- ENUMERACIÓN ---
+skinparam enum {
+    BackgroundColor #F7DC6F
+    BorderColor #5D6D7E
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    AttributeFontColor black
+    AttributeFontSize 12
+}
+
+' --- PAQUETE ---
+skinparam package {
+    BackgroundColor #F7DC6F
+    BorderColor #5D6D7E
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    BorderThickness 2
+}
+
+' --- NOTAS ---
+skinparam noteBackgroundColor #FFFFCC
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+' --- LEYENDA ---
+skinparam legendBackgroundColor #FBFCFC
+skinparam legendBorderColor #5D6D7E
+skinparam legendFontColor black
+skinparam legendFontSize 11
+
+
+skinparam shadowing false
+skinparam BackgroundColor white
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam defaultFontColor black
+skinparam roundcorner 6
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceLifeLineBackgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceBoxBackgroundColor white
+skinparam SequenceBoxBorderColor black
+skinparam SequenceMessageAlignment left
+skinparam PackageBackgroundColor white
+skinparam PackageBorderColor black
+skinparam PackageFontColor black
+skinparam ComponentBackgroundColor white
+skinparam ComponentBorderColor black
+skinparam ComponentFontColor black
+skinparam CloudBackgroundColor white
+skinparam CloudBorderColor black
+skinparam CloudFontColor black
+skinparam FileBackgroundColor white
+skinparam FileBorderColor black
+skinparam FileFontColor black
+skinparam ClassBackgroundColor white
+skinparam ClassBorderColor black
+skinparam ClassFontColor black
+skinparam RectangleBackgroundColor white
+skinparam RectangleBorderColor black
+skinparam RectangleFontColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+skinparam UseCaseBackgroundColor white
+skinparam UseCaseBorderColor black
+skinparam UseCaseFontColor black
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ActivityBackgroundColor white
+skinparam ActivityBorderColor black
+skinparam ActivityFontColor black
+skinparam DatabaseBackgroundColor white
+skinparam DatabaseBorderColor black
+skinparam DatabaseFontColor black
+skinparam NodeBackgroundColor white
+skinparam NodeBorderColor black
+skinparam NodeFontColor black
+skinparam InterfaceBackgroundColor white
+skinparam InterfaceBorderColor black
+skinparam InterfaceFontColor black
+skinparam PartitionBackgroundColor white
+skinparam PartitionBorderColor black
+skinparam PartitionFontColor black
+skinparam SwimlaneBackgroundColor white
+skinparam SwimlaneBorderColor black
+skinparam SwimlaneFontColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam NoteFontColor black
+skinparam FrameBackgroundColor white
+skinparam FrameBorderColor black
+skinparam FrameFontColor black
+skinparam FolderBackgroundColor white
+skinparam FolderBorderColor black
+skinparam FolderFontColor black
+skinparam ActivityDiamondBackgroundColor white
+skinparam ActivityDiamondBorderColor black
+skinparam ActivityBarColor black
+skinparam ActorBorderColor black
+skinparam ClassAttributeIconSize 0
+title Clases — Misión 4: Módulo de clustering de carteras con botón Enviar
+
+class Cartera {
+    + nombre : String
+    + pesos : Map<String, float>
+}
+class MatrizCorrelacion {
+    + tickers : List<String>
+    + distancia() : Matriz
+}
+class ClusteringJerarquico {
+    + enlace : String
+    + corte : float
+    + agrupar(c : Cartera) : Grupos
+}
+class MetricasDiversificacion {
+    + enc : float
+    + razonDiversificacion : float
+    + correlacionMedia : float
+    + cofenetica : float
+}
+class ReporteCartera {
+    + dendrograma : Imagen
+    + lectura : List<String>
+}
+class BotonEnviar {
+    + enviar(c : Cartera) : ReporteCartera
+}
+
+BotonEnviar --> ClusteringJerarquico : invoca
+Cartera --> ClusteringJerarquico
+MatrizCorrelacion --> ClusteringJerarquico
+ClusteringJerarquico --> MetricasDiversificacion
+MetricasDiversificacion --> ReporteCartera
+
+@enduml

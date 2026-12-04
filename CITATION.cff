@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Si usa este material, cítelo como se indica."
+title: "Minería de textos para el sistema Investing AI y clustering de carteras — Laboratorio 14 (Minería de Datos, FISI-UNMSM)"
+type: software
+authors:
+  - family-names: "Cancho-Rodríguez"
+    given-names: "Ernesto D."
+date-released: 2026-12-04
+license: CC-BY-4.0
+repository-code: "https://github.com/mbaernestocr-tech/mineria-textos-bursatil-dm-lab14"
+url: "https://mbaernestocr-tech.github.io/mineria-textos-bursatil-dm-lab14/"
+keywords:
+  - minería de datos
+  - minería de textos
+  - análisis de sentimiento
+  - clustering de carteras
+  - bolsa de valores
+  - educación

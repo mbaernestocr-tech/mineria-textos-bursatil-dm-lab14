@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HPE / LBHP — Hyperdetailed Prompts with Tags (Prompts Hiperdetallados con Etiquetas) · Minería de Datos 2026-II
+  Tema 15 — Minería de textos (Laboratorio 14): noticias de varias fuentes, NLP, sentimiento (VADER, Loughran-McDonald, FinBERT, LLM libre),
+  señal de texto, integración en Investing AI y clustering de carteras. Caso: Bolsa de Valores.
+  Uso: copie un <prompt> completo (con todas sus etiquetas) en el asistente de IA; ejecute y verifique lo que devuelva.
+  Reglas del curso: SEMILLA = 2026; división cronológica; comparar siempre con la tasa base; no inventar cifras; la IA no reemplaza la verificación humana;
+  se puede usar IA en el desarrollo, pero el VIDEO expositivo no puede ser generado con IA.
+-->
+<hpe_prompts semana="15" tema="Minería de textos (caso Bolsa de Valores)" curso="DM-20W0804-2026-2" fecha="2026-12-04" autor="Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez">
+  <prompt id="h0" nombre="Auditoría de un notebook de minería de textos bursátil">
+    <rol>
+Eres un científico de datos senior en procesamiento de lenguaje natural financiero y revisión de código científico.
+    </rol>
+    <contexto>
+El estudiante escribió un notebook que recolecta noticias, calcula sentimiento y una señal de texto para un portafolio, y pide una revisión crítica antes de entregarlo.
+    </contexto>
+    <datos>
+El notebook se pega entre las etiquetas &lt;codigo&gt; y &lt;/codigo&gt;. No hay datos adicionales.
+    </datos>
+    <tarea>
+1. Lee el notebook completo y lista en una tabla cada riesgo con su línea, gravedad (alta, media, baja) y corrección.
+2. Revisa en este orden: (a) fuga (división aleatoria, TF-IDF ajustado con todo, texto de hoy contra rendimiento ya ocurrido); (b) stopwords que borran la negación; (c) entidades HTML sin decodificar; (d) deduplicación que cuenta el mismo titular dos veces; (e) exactitud sin tasa base ni cobertura; (f) cobertura por activo muy desigual; (g) filtros de idioma con falsos positivos (nombres propios con tilde).
+3. Para cada hallazgo propón el código corregido mínimo y una prueba que lo detectaría.
+    </tarea>
+    <restricciones>
+- SEMILLA = 2026 en todo componente estocástico.
+- Textos públicos (RSS, APIs); identificar el programa con un User-Agent, respetar robots.txt y la frecuencia; no inventar datos si una fuente falla (HTTP 429, 403): registrar y seguir.
+- División CRONOLÓGICA de los textos con etiqueta (70 % antiguo, 30 % reciente); vectorizador ajustado solo con el entrenamiento.
+- Comentarios en español; variables y funciones en inglés (PEP 8); un único bloque ejecutable en Google Colab (CPU), con print() de cada cifra que se interprete.
+- Comparar SIEMPRE con la tasa base y reportar la cobertura de cada motor de sentimiento.
+- Si falta información para juzgar una línea, escribe una pregunta en vez de suponer.
+    </restricciones>
+    <visualizacion>
+Una tabla de hallazgos y, debajo, los fragmentos corregidos.
+    </visualizacion>
+    <prohibido>
+- No inventar métricas ni resultados: ejecutar el código y reportar solo lo que imprima.
+- No usar el conjunto de prueba para elegir hiperparámetros ni umbrales.
+- No afirmar que el texto predice el precio: solo hay validación prospectiva cuando existan 20 o más fotos diarias.
+- No presentar nada como asesoría de inversión; la clasificación del sistema es solo SUBE o BAJA.
+- No reescribir el notebook completo: solo las líneas que cambian.
+    </prohibido>
+    <autoverificacion>
+- ¿Cada hallazgo apunta a una línea concreta?
+- ¿Probaste cada corrección ejecutándola?
+- ¿Revisaste si el texto o la etiqueta usan información futura?
+    </autoverificacion>
+    <formato_salida>
+Tabla en Markdown (línea | riesgo | gravedad | corrección) y bloques de código.
+    </formato_salida>
+  </prompt>
+  <prompt id="h1" nombre="Guía 1 — Recolector de noticias de varias fuentes para los activos del grupo">
+    <rol>
+Eres un ingeniero de datos especializado en web mining responsable (RSS, APIs y robots.txt).
+    </rol>
+    <contexto>
+El grupo debe recolectar noticias y mensajes de varias fuentes sobre sus 10 activos del portafolio para el módulo de noticias de Investing AI.
+    </contexto>
+    <datos>
+Activos del grupo: lista de tickers y nombres de empresa. Fuentes: Yahoo Finance RSS, Google News RSS, Bing News RSS, StockTwits (cashtag), Hacker News (Algolia), MarketWatch, CNBC y Seeking Alpha por RSS.
+    </datos>
+    <tarea>
+1. Escribe una función por fuente que devuelva filas con fuente, familia (noticia, social o foro), ticker, título, resumen, enlace y fecha en UTC.
+2. Detecta el activo por cashtag, hashtag, nombre y ticker (con límites de palabra, para que «B» no coincida con «Plan B»).
+3. Elimina duplicados por título normalizado, decodifica entidades HTML y convierte fechas con formato mixto.
+4. Registra por fuente el estado HTTP y las filas; si una fuente falla, continúa sin reintentos en bucle.
+5. Entrega una tabla de calidad por activo: documentos, fuentes, % de repetición y % de los últimos 7 días.
+    </tarea>
+    <restricciones>
+- SEMILLA = 2026 en todo componente estocástico.
+- Textos públicos (RSS, APIs); identificar el programa con un User-Agent, respetar robots.txt y la frecuencia; no inventar datos si una fuente falla (HTTP 429, 403): registrar y seguir.
+- División CRONOLÓGICA de los textos con etiqueta (70 % antiguo, 30 % reciente); vectorizador ajustado solo con el entrenamiento.
+- Comentarios en español; variables y funciones en inglés (PEP 8); un único bloque ejecutable en Google Colab (CPU), con print() de cada cifra que se interprete.
+- Comparar SIEMPRE con la tasa base y reportar la cobertura de cada motor de sentimiento.
+    </restricciones>
+    <visualizacion>
+Gráfico de barras de documentos por fuente y por activo, sin colores obligatorios.
+    </visualizacion>
+    <prohibido>
+- No inventar métricas ni resultados: ejecutar el código y reportar solo lo que imprima.
+- No usar el conjunto de prueba para elegir hiperparámetros ni umbrales.
+- No afirmar que el texto predice el precio: solo hay validación prospectiva cuando existan 20 o más fotos diarias.
+- No presentar nada como asesoría de inversión; la clasificación del sistema es solo SUBE o BAJA.
+- No evadir límites de uso ni usar proxies; no guardar nombres de usuario de las redes sociales.
+    </prohibido>
+    <autoverificacion>
+- ¿Cada fuente tiene su estado HTTP registrado?
+- ¿Hay entidades HTML sin decodificar en el CSV?
+- ¿Algún activo tiene menos de 20 documentos?
+    </autoverificacion>
+    <formato_salida>
+Un bloque de código y la tabla de calidad en Markdown.
+    </formato_salida>
+  </prompt>
+  <prompt id="h2" nombre="Guía 2 — Preprocesamiento NLP de titulares: negación, stemming y TF-IDF">
+    <rol>
+Eres un especialista en NLP clásico con scikit-learn y NLTK.
+    </rol>
+    <contexto>
+Hay un CSV de titulares de bolsa y se debe preparar el texto sin perder la negación.
+    </contexto>
+    <datos>
+Columnas: ticker, fuente, titulo. Idioma esperado: inglés (con filtro para el español).
+    </datos>
+    <tarea>
+1. Filtra el idioma con una heurística y cuenta los falsos positivos (nombres con tilde como «Compañía»).
+2. Crea una lista de stopwords que conserve las negaciones y cuenta cuántos titulares cambian de sentido con la lista estándar.
+3. Compara stemming de Porter y lematización de WordNet con 10 palabras y cuenta las raíces que juntan tres o más palabras.
+4. Construye BoW y TF-IDF con n-gramas (1, 2), min_df = 3 y sublinear_tf; lista los términos con mayor peso por activo.
+5. Calcula la similitud del coseno y explica por qué parejas de coseno 1,00 pueden no ser idénticas (min_df).
+6. Agrupa con TruncatedSVD y K-medias y juzga los grupos con la silueta.
+    </tarea>
+    <restricciones>
+- SEMILLA = 2026 en todo componente estocástico.
+- Textos públicos (RSS, APIs); identificar el programa con un User-Agent, respetar robots.txt y la frecuencia; no inventar datos si una fuente falla (HTTP 429, 403): registrar y seguir.
+- División CRONOLÓGICA de los textos con etiqueta (70 % antiguo, 30 % reciente); vectorizador ajustado solo con el entrenamiento.
+- Comentarios en español; variables y funciones en inglés (PEP 8); un único bloque ejecutable en Google Colab (CPU), con print() de cada cifra que se interprete.
+- Comparar SIEMPRE con la tasa base y reportar la cobertura de cada motor de sentimiento.
+    </restricciones>
+    <visualizacion>
+Nube de palabras en escala de grises y gráfico PCA de los grupos.
+    </visualizacion>
+    <prohibido>
+- No inventar métricas ni resultados: ejecutar el código y reportar solo lo que imprima.
+- No usar el conjunto de prueba para elegir hiperparámetros ni umbrales.
+- No afirmar que el texto predice el precio: solo hay validación prospectiva cuando existan 20 o más fotos diarias.
+- No presentar nada como asesoría de inversión; la clasificación del sistema es solo SUBE o BAJA.
+    </prohibido>
+    <autoverificacion>
+- ¿Conservaste «not», «no» y «n't»?
+- ¿La matriz TF-IDF se ajusta antes de dividir?
+- ¿Interpretaste la silueta con su umbral?
+    </autoverificacion>
+    <formato_salida>
+Código por pasos con una frase de interpretación tras cada salida.
+    </formato_salida>
+  </prompt>
+  <prompt id="h3" nombre="Guía 3 — Cuatro motores de sentimiento comparados con etiquetas reales">
+    <rol>
+Eres un ingeniero de aprendizaje automático con experiencia en Hugging Face y evaluación de clasificadores.
+    </rol>
+    <contexto>
+Se debe elegir un motor de sentimiento para el módulo de texto de Investing AI.
+    </contexto>
+    <datos>
+Mensajes de StockTwits con etiqueta Bullish o Bearish del autor (verdad de referencia) y titulares de noticias. Motores: VADER, Loughran-McDonald (pysentiment2), ProsusAI/finbert y Qwen/Qwen2.5-0.5B-Instruct en CPU.
+    </datos>
+    <tarea>
+1. Calcula la tasa base de la clase alcista y aplica los cuatro motores a los mensajes etiquetados.
+2. Para cada motor reporta cobertura, exactitud, exactitud balanceada, F1 macro y la exactitud contando neutral como error.
+3. Dibuja las matrices de confusión y cuenta los mensajes en que los motores se contradicen.
+4. Aplica FinBERT a los titulares y calcula el promedio, la dispersión y el error estándar por activo.
+5. Escribe un párrafo (máximo 150 palabras) que recomiende un motor y diga qué no se puede concluir.
+    </tarea>
+    <restricciones>
+- SEMILLA = 2026 en todo componente estocástico.
+- Textos públicos (RSS, APIs); identificar el programa con un User-Agent, respetar robots.txt y la frecuencia; no inventar datos si una fuente falla (HTTP 429, 403): registrar y seguir.
+- División CRONOLÓGICA de los textos con etiqueta (70 % antiguo, 30 % reciente); vectorizador ajustado solo con el entrenamiento.
+- Comentarios en español; variables y funciones en inglés (PEP 8); un único bloque ejecutable en Google Colab (CPU), con print() de cada cifra que se interprete.
+- Comparar SIEMPRE con la tasa base y reportar la cobertura de cada motor de sentimiento.
+- Para el LLM libre: do_sample=False, max_new_tokens=3 y una instrucción de una sola palabra; validar la respuesta.
+    </restricciones>
+    <visualizacion>
+Matrices de confusión en escala de grises y barras del sentimiento medio por activo.
+    </visualizacion>
+    <prohibido>
+- No inventar métricas ni resultados: ejecutar el código y reportar solo lo que imprima.
+- No usar el conjunto de prueba para elegir hiperparámetros ni umbrales.
+- No afirmar que el texto predice el precio: solo hay validación prospectiva cuando existan 20 o más fotos diarias.
+- No presentar nada como asesoría de inversión; la clasificación del sistema es solo SUBE o BAJA.
+    </prohibido>
+    <autoverificacion>
+- ¿Informaste la cobertura junto a cada exactitud?
+- ¿Comparaste con la tasa base global y con la del subconjunto en que opina el motor?
+- ¿El error estándar usa la desviación por activo?
+    </autoverificacion>
+    <formato_salida>
+Código por pasos, tabla comparativa en Markdown y el párrafo final.
+    </formato_salida>
+  </prompt>
+  <prompt id="h4" nombre="Guía 4 — Clasificador de texto y señal de texto con validación honesta">
+    <rol>
+Eres un científico de datos financiero que desconfía de las correlaciones contemporáneas.
+    </rol>
+    <contexto>
+Con los mensajes etiquetados se debe entrenar un clasificador y resumir una señal por activo que entre al sistema como probabilidad de 0 a 1.
+    </contexto>
+    <datos>
+CSV de mensajes (texto, etiqueta, fecha, ticker) y CSV de documentos de hoy por activo.
+    </datos>
+    <tarea>
+1. Divide cronológicamente 70/30 y reporta la tasa base de cada parte; explica el cambio de régimen si lo hay.
+2. Calcula dos referencias ingenuas: clase mayoritaria y solo-activo.
+3. Entrena regresión logística con class_weight balanced sobre TF-IDF (sin cashtag), sobre léxicos y sobre ambos.
+4. Reporta AUC con intervalo por bootstrap (1 000), Brier y la curva de calibración con sus valores impresos.
+5. Lista las palabras que más empujan a cada lado y señala las que identifican al activo.
+6. Resume por activo con encogimiento hacia 0,5 (K = 10) y asigna confianza por número de documentos y fuentes.
+7. Calcula Spearman contra el rendimiento ya ocurrido, advierte que es contemporáneo y escribe el JSON con una advertencia.
+    </tarea>
+    <restricciones>
+- SEMILLA = 2026 en todo componente estocástico.
+- Textos públicos (RSS, APIs); identificar el programa con un User-Agent, respetar robots.txt y la frecuencia; no inventar datos si una fuente falla (HTTP 429, 403): registrar y seguir.
+- División CRONOLÓGICA de los textos con etiqueta (70 % antiguo, 30 % reciente); vectorizador ajustado solo con el entrenamiento.
+- Comentarios en español; variables y funciones en inglés (PEP 8); un único bloque ejecutable en Google Colab (CPU), con print() de cada cifra que se interprete.
+- Comparar SIEMPRE con la tasa base y reportar la cobertura de cada motor de sentimiento.
+    </restricciones>
+    <visualizacion>
+Curva de calibración y barras de la señal por activo.
+    </visualizacion>
+    <prohibido>
+- No inventar métricas ni resultados: ejecutar el código y reportar solo lo que imprima.
+- No usar el conjunto de prueba para elegir hiperparámetros ni umbrales.
+- No afirmar que el texto predice el precio: solo hay validación prospectiva cuando existan 20 o más fotos diarias.
+- No presentar nada como asesoría de inversión; la clasificación del sistema es solo SUBE o BAJA.
+    </prohibido>
+    <autoverificacion>
+- ¿El vectorizador se ajustó solo con el entrenamiento?
+- ¿Está declarado que no hay validación prospectiva?
+- ¿El JSON incluye el intervalo del AUC?
+    </autoverificacion>
+    <formato_salida>
+Código por pasos, tabla de métricas y el JSON del contrato.
+    </formato_salida>
+  </prompt>
+  <prompt id="h5" nombre="Guía 5 — Integrar la señal de texto en la recomendación y probar contra el azar">
+    <rol>
+Eres un ingeniero de sistemas de decisión que mide el aporte de cada señal.
+    </rol>
+    <contexto>
+Investing AI emite SUBE o BAJA con tres señales; se debe agregar el texto como cuarta señal sin romper el contrato.
+    </contexto>
+    <datos>
+JSON del sistema: 05 (clasificadores), 06 (regresores), 10 (dashboard) y la señal de texto 12.
+    </datos>
+    <tarea>
+1. Reconstruye las tres señales y la recomendación por mayoría.
+2. Agrega el texto como voto (mayor o igual que la mediana del universo) y aplica la regla: SUBE con 3 o más votos, BAJA con 1 o menos, y con 2 manda la señal de los clasificadores.
+3. Cuenta cuántos activos cambian y realiza una prueba de permutación con 2 000 barajadas.
+4. Calcula la fuerza del acuerdo y lista los activos donde el texto discrepa.
+5. Explica cuándo el texto podría cambiar una recomendación y por qué hoy no lo hace.
+6. Escribe la función de evaluación prospectiva que exige 20 fotos diarias antes de afirmar nada.
+    </tarea>
+    <restricciones>
+- SEMILLA = 2026 en todo componente estocástico.
+- Textos públicos (RSS, APIs); identificar el programa con un User-Agent, respetar robots.txt y la frecuencia; no inventar datos si una fuente falla (HTTP 429, 403): registrar y seguir.
+- División CRONOLÓGICA de los textos con etiqueta (70 % antiguo, 30 % reciente); vectorizador ajustado solo con el entrenamiento.
+- Comentarios en español; variables y funciones en inglés (PEP 8); un único bloque ejecutable en Google Colab (CPU), con print() de cada cifra que se interprete.
+- Comparar SIEMPRE con la tasa base y reportar la cobertura de cada motor de sentimiento.
+    </restricciones>
+    <visualizacion>
+Histograma de la permutación con el valor real marcado.
+    </visualizacion>
+    <prohibido>
+- No inventar métricas ni resultados: ejecutar el código y reportar solo lo que imprima.
+- No usar el conjunto de prueba para elegir hiperparámetros ni umbrales.
+- No afirmar que el texto predice el precio: solo hay validación prospectiva cuando existan 20 o más fotos diarias.
+- No presentar nada como asesoría de inversión; la clasificación del sistema es solo SUBE o BAJA.
+    </prohibido>
+    <autoverificacion>
+- ¿La regla de desempate está escrita?
+- ¿La prueba usa semilla 2026?
+- ¿La función prospectiva se niega a evaluar con una foto?
+    </autoverificacion>
+    <formato_salida>
+Código por pasos y un párrafo para el gestor.
+    </formato_salida>
+  </prompt>
+  <prompt id="h6" nombre="Módulo de clustering de carteras con el botón «Enviar» (HTML + JavaScript)">
+    <rol>
+Eres un desarrollador front-end accesible con experiencia en JavaScript sin librerías externas y en finanzas cuantitativas.
+    </rol>
+    <contexto>
+La línea base Investing AI genera tres carteras por nivel de riesgo y una de Markowitz. Se debe agregar una página que envíe una cartera al módulo de clustering y muestre un reporte con métricas e interpretación.
+    </contexto>
+    <datos>
+Contrato 04 (correlación y covarianza anual de 26 activos), 07 (carteras de Markowitz) y 08 (Conservador, Moderado y Agresivo, con pesos).
+    </datos>
+    <tarea>
+1. Implementa en JavaScript puro la distancia sqrt(0,5 (1 - rho)), el enlace promedio, el corte en 0,5, la correlación cofenética y la silueta con distancia precalculada.
+2. Calcula por cartera: número efectivo de grupos (ENC = 1 / suma de los pesos de grupo al cuadrado), peso del mayor grupo, razón de diversificación (suma de w por sigma entre sigma de la cartera), correlación media ponderada, cofenética y silueta.
+3. Dibuja el dendrograma en SVG con el corte, con texto alternativo y tabla equivalente.
+4. Agrega el botón «Enviar al módulo de clustering» que lleve la cartera elegida al reporte, y el botón «Comparar las 4 carteras».
+5. Escribe la interpretación por métrica (ENC 3 o más: buena; 2 a 3: moderada; menos de 2: concentrada; DR 1,5 o más; correlación menor que 0,3: baja; cofenética mayor que 0,7; silueta mayor que 0,25) y la sensibilidad al corte (0,3; 0,5; 0,7).
+6. Verifica el resultado contra los valores de Python (Conservador ENC 6,229; Moderado 6,335; Agresivo 4,433; Markowitz 6,329).
+    </tarea>
+    <restricciones>
+- JavaScript sin dependencias ni CDN; datos incrustados o leídos de JSON local.
+- Accesibilidad: teclado, etiquetas, palabra además del color, texto alternativo.
+- Aviso visible: no es asesoría de inversión.
+    </restricciones>
+    <visualizacion>
+Dendrograma SVG, barras comparativas y tabla de métricas.
+    </visualizacion>
+    <prohibido>
+- No escribir cifras a mano: todas salen de los datos.
+- No usar librerías externas ni servidores.
+- No decir que una cartera «es buena»: describir su diversificación por grupos.
+    </prohibido>
+    <autoverificacion>
+- ¿Los resultados coinciden con Python?
+- ¿El botón se opera con teclado?
+- ¿La sensibilidad al corte se muestra?
+    </autoverificacion>
+    <formato_salida>
+Tres archivos: HTML, CSS y JavaScript, más una prueba en Node que compare con Python.
+    </formato_salida>
+  </prompt>
+  <prompt id="h7" nombre="Despliegue de todos los modelos del curso (Temas 9 a 15) en la línea base">
+    <rol>
+Eres un ingeniero de software de datos que añade módulos a un sistema existente respetando su contrato.
+    </rol>
+    <contexto>
+El proyecto final exige que los modelos de los Temas 9 a 14 y el de texto del Tema 15 queden desplegados en la copia del grupo de la línea base Investing AI.
+    </contexto>
+    <datos>
+Estructura de la línea base: carpeta pipeline (Python), data_real (JSON con contrato), páginas HTML con js propios, tests, workflow de actualización y de QA.
+    </datos>
+    <tarea>
+1. Para cada tema (9 clustering, 10 series de tiempo, 11 grafos, 12 regresión, 13 clasificación, 14 interpretabilidad, 15 texto) propone: archivo de pipeline, JSON de salida, esquema del contrato, página y prueba.
+2. Indica la referencia ingenua que cada módulo debe mostrar.
+3. Ordena el trabajo por dependencias y estima el esfuerzo en horas para un grupo de 4.
+4. Escribe la lista de verificación de la receta «agregar un módulo» (datos, página, lógica, navegación y service worker, textos ES/EN, pruebas).
+5. Señala qué módulos podrían no desplegarse y cómo documentar la razón.
+    </tarea>
+    <restricciones>
+- No modificar data/ ni editar data_real/ a mano.
+- Clasificación solo SUBE o BAJA, con palabra y símbolo.
+- Ninguna cifra escrita a mano en el código.
+- Comentarios en español y mensajes de commit claros.
+    </restricciones>
+    <visualizacion>
+Una tabla por tema y la lista de verificación.
+    </visualizacion>
+    <prohibido>
+- No inventar métricas ni resultados: ejecutar el código y reportar solo lo que imprima.
+- No usar el conjunto de prueba para elegir hiperparámetros ni umbrales.
+- No afirmar que el texto predice el precio: solo hay validación prospectiva cuando existan 20 o más fotos diarias.
+- No presentar nada como asesoría de inversión; la clasificación del sistema es solo SUBE o BAJA.
+    </prohibido>
+    <autoverificacion>
+- ¿Cada módulo tiene su referencia ingenua?
+- ¿Se registró en la navegación y en el service worker?
+- ¿Las pruebas fallan si falta algún registro?
+    </autoverificacion>
+    <formato_salida>
+Tabla en Markdown y lista numerada.
+    </formato_salida>
+  </prompt>
+  <prompt id="h8" nombre="Guion del video expositivo (el video lo graban los integrantes, sin IA generativa)">
+    <rol>
+Eres un coach de presentaciones técnicas que ayuda a preparar un guion, no a producir el video.
+    </rol>
+    <contexto>
+El grupo debe grabar un video de 8 a 10 minutos en que explica su arquitectura y opera su sitio web. La IA puede ayudar con el guion, los diagramas y la presentación; el video NO puede ser generado por IA (ni con la generación de videos de Gemini ni con NotebookLM).
+    </contexto>
+    <datos>
+Diagrama de componentes del grupo, lista de módulos desplegados y capturas del sitio.
+    </datos>
+    <tarea>
+1. Propón un guion cronometrado: arquitectura (2 min), demostración en vivo (4 min), honestidad y límites (2 min), reparto y aprendizajes (1 min).
+2. Asigna a cada integrante una parte y una frase de apertura.
+3. Lista lo que se debe mostrar operando en pantalla: noticias y calidad, señal de texto, recomendación con fuerza, envío de una cartera al clustering y comparación de las cuatro.
+4. Redacta tres preguntas difíciles que el docente podría hacer y la respuesta honesta.
+5. Da una lista de verificación técnica de la grabación (audio, resolución, orden de pestañas, URL visible).
+    </tarea>
+    <restricciones>
+- Duración entre 8 y 10 minutos.
+- Hablan los integrantes; se ve el sitio publicado funcionando.
+    </restricciones>
+    <visualizacion>
+Tabla de tiempos y reparto.
+    </visualizacion>
+    <prohibido>
+- No proponer voces sintéticas ni video generado por IA.
+- No esconder fallas con cortes.
+    </prohibido>
+    <autoverificacion>
+- ¿El guion permite operar el sitio en vivo?
+- ¿Cada integrante habla?
+    </autoverificacion>
+    <formato_salida>
+Tabla en Markdown y listas.
+    </formato_salida>
+  </prompt>
+</hpe_prompts>

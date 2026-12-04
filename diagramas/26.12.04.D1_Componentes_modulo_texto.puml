@@ -1,0 +1,175 @@
+@startuml
+' =============================================
+' PROTOCOLO DE DIAGRAMA DE COMPONENTES - BATD
+' =============================================
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam Padding 10
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing true
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+skinparam ArrowColor darkgreen
+skinparam ArrowFontStyle bold
+
+skinparam component {
+    BackgroundColor #85C1E9
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    BorderThickness 2
+}
+skinparam interface {
+    BackgroundColor #AED6F1
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 12
+}
+skinparam package {
+    BackgroundColor #F7DC6F
+    BorderColor #5D6D7E
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    BorderThickness 2
+}
+skinparam database {
+    BackgroundColor #82E0AA
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+skinparam noteBackgroundColor #FFFFCC
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+
+skinparam shadowing false
+skinparam BackgroundColor white
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam defaultFontColor black
+skinparam roundcorner 6
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceLifeLineBackgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceBoxBackgroundColor white
+skinparam SequenceBoxBorderColor black
+skinparam SequenceMessageAlignment left
+skinparam PackageBackgroundColor white
+skinparam PackageBorderColor black
+skinparam PackageFontColor black
+skinparam ComponentBackgroundColor white
+skinparam ComponentBorderColor black
+skinparam ComponentFontColor black
+skinparam CloudBackgroundColor white
+skinparam CloudBorderColor black
+skinparam CloudFontColor black
+skinparam FileBackgroundColor white
+skinparam FileBorderColor black
+skinparam FileFontColor black
+skinparam ClassBackgroundColor white
+skinparam ClassBorderColor black
+skinparam ClassFontColor black
+skinparam RectangleBackgroundColor white
+skinparam RectangleBorderColor black
+skinparam RectangleFontColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+skinparam UseCaseBackgroundColor white
+skinparam UseCaseBorderColor black
+skinparam UseCaseFontColor black
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ActivityBackgroundColor white
+skinparam ActivityBorderColor black
+skinparam ActivityFontColor black
+skinparam DatabaseBackgroundColor white
+skinparam DatabaseBorderColor black
+skinparam DatabaseFontColor black
+skinparam NodeBackgroundColor white
+skinparam NodeBorderColor black
+skinparam NodeFontColor black
+skinparam InterfaceBackgroundColor white
+skinparam InterfaceBorderColor black
+skinparam InterfaceFontColor black
+skinparam PartitionBackgroundColor white
+skinparam PartitionBorderColor black
+skinparam PartitionFontColor black
+skinparam SwimlaneBackgroundColor white
+skinparam SwimlaneBorderColor black
+skinparam SwimlaneFontColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam NoteFontColor black
+skinparam FrameBackgroundColor white
+skinparam FrameBorderColor black
+skinparam FrameFontColor black
+skinparam FolderBackgroundColor white
+skinparam FolderBorderColor black
+skinparam FolderFontColor black
+skinparam ActivityDiamondBackgroundColor white
+skinparam ActivityDiamondBorderColor black
+skinparam ActivityBarColor black
+skinparam ActorBorderColor black
+skinparam ClassAttributeIconSize 0
+title Componentes del módulo de texto dentro de Investing AI (línea base)
+
+package "Fuentes de texto (extracción)" {
+    cloud "RSS de noticias\n(Yahoo, Google, Bing,\nMarketWatch, CNBC, Seeking Alpha)" as RSS
+    cloud "APIs públicas\n(StockTwits, Hacker News)" as API
+}
+package "Pipeline en Python (GitHub Actions)" {
+    component "Recolector\nmulti-fuente" as REC
+    component "Detector de variantes\n(ticker, cashtag, nombre)" as DET
+    component "Preparación NLP\n(negación, TF-IDF)" as NLP
+    component "Motores de sentimiento\n(VADER, LM, FinBERT)" as SEN
+    component "Clasificador de texto\n(regresión logística)" as CLF
+    component "Consolidador\n(4 señales)" as CON
+    component "Clustering de carteras\n(jerárquico, Tema 9)" as CLU
+}
+package "Datos publicados (data_real/)" {
+    file "texto/senal_texto.json" as JT
+    file "texto/historial_senal_texto.csv" as HT
+    file "clustering/reporte_carteras.json" as JC
+    file "05, 06, 08, 10\n(modelos y carteras)" as BASE
+}
+package "Sitio estático (GitHub Pages)" {
+    component "Página Recomendaciones\n(4 señales y fuerza)" as REC4
+    component "Página Clustering\n(botón Enviar cartera)" as PCL
+}
+actor "Persona usuaria" as USU
+
+RSS --> REC
+API --> REC
+REC --> DET
+DET --> NLP
+NLP --> SEN
+SEN --> CLF
+CLF --> CON
+BASE --> CON
+BASE --> CLU
+CON --> JT
+CON --> HT
+CLU --> JC
+JT --> REC4
+JC --> PCL
+BASE --> REC4
+USU --> REC4 : acepta o descarta
+USU --> PCL : envía una cartera
+
+@enduml

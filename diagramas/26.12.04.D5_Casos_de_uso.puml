@@ -1,0 +1,157 @@
+@startuml
+' =============================================
+' DIAGRAMA DE CASOS DE USO - BATD
+' =============================================
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing true
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+skinparam ArrowColor darkgreen
+
+skinparam actor {
+    BackgroundColor #85C1E9
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+
+skinparam usecase {
+    BackgroundColor #85C1E9
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 12
+}
+
+skinparam rectangle {
+    BackgroundColor #FBFCFC
+    BorderColor #5D6D7E
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    RoundCorner 10
+}
+
+skinparam noteBackgroundColor #FFFFCC
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+
+skinparam shadowing false
+skinparam BackgroundColor white
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam defaultFontColor black
+skinparam roundcorner 6
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceLifeLineBackgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceBoxBackgroundColor white
+skinparam SequenceBoxBorderColor black
+skinparam SequenceMessageAlignment left
+skinparam PackageBackgroundColor white
+skinparam PackageBorderColor black
+skinparam PackageFontColor black
+skinparam ComponentBackgroundColor white
+skinparam ComponentBorderColor black
+skinparam ComponentFontColor black
+skinparam CloudBackgroundColor white
+skinparam CloudBorderColor black
+skinparam CloudFontColor black
+skinparam FileBackgroundColor white
+skinparam FileBorderColor black
+skinparam FileFontColor black
+skinparam ClassBackgroundColor white
+skinparam ClassBorderColor black
+skinparam ClassFontColor black
+skinparam RectangleBackgroundColor white
+skinparam RectangleBorderColor black
+skinparam RectangleFontColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+skinparam UseCaseBackgroundColor white
+skinparam UseCaseBorderColor black
+skinparam UseCaseFontColor black
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ActivityBackgroundColor white
+skinparam ActivityBorderColor black
+skinparam ActivityFontColor black
+skinparam DatabaseBackgroundColor white
+skinparam DatabaseBorderColor black
+skinparam DatabaseFontColor black
+skinparam NodeBackgroundColor white
+skinparam NodeBorderColor black
+skinparam NodeFontColor black
+skinparam InterfaceBackgroundColor white
+skinparam InterfaceBorderColor black
+skinparam InterfaceFontColor black
+skinparam PartitionBackgroundColor white
+skinparam PartitionBorderColor black
+skinparam PartitionFontColor black
+skinparam SwimlaneBackgroundColor white
+skinparam SwimlaneBorderColor black
+skinparam SwimlaneFontColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam NoteFontColor black
+skinparam FrameBackgroundColor white
+skinparam FrameBorderColor black
+skinparam FrameFontColor black
+skinparam FolderBackgroundColor white
+skinparam FolderBorderColor black
+skinparam FolderFontColor black
+skinparam ActivityDiamondBackgroundColor white
+skinparam ActivityDiamondBorderColor black
+skinparam ActivityBarColor black
+skinparam ActorBorderColor black
+skinparam ClassAttributeIconSize 0
+title Casos de uso del módulo de texto y del clustering de carteras
+
+left to right direction
+actor "Estudiante" as EST
+actor "Docente" as DOC
+actor "Persona usuaria\ndel sistema" as USU
+actor "GitHub Actions" as GA
+
+rectangle "Investing AI (línea base)" {
+    usecase "Recolectar noticias\nde varias fuentes" as UC1
+    usecase "Calcular la señal de texto" as UC2
+    usecase "Ver la recomendación\ncon 4 señales" as UC3
+    usecase "Aceptar o descartar\nuna recomendación" as UC4
+    usecase "Enviar una cartera\na clustering" as UC5
+    usecase "Leer el reporte de\ndiversificación" as UC6
+    usecase "Comparar las 4 carteras" as UC7
+    usecase "Registrar la foto diaria\nde la señal" as UC8
+}
+
+GA --> UC1
+GA --> UC2
+GA --> UC8
+EST --> UC1 : ejecuta los notebooks
+USU --> UC3
+USU --> UC4
+USU --> UC5
+USU --> UC6
+USU --> UC7
+DOC --> UC8 : verifica hacia adelante
+UC3 ..> UC2 : <<include>>
+UC2 ..> UC1 : <<include>>
+UC6 ..> UC5 : <<include>>
+UC7 ..> UC6 : <<include>>
+
+@enduml

@@ -1,0 +1,152 @@
+@startuml
+' =============================================
+' PROTOCOLO DE DIAGRAMA DE SECUENCIA - BATD
+' =============================================
+skinparam actorStyle awesome
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam BoxPadding 15
+skinparam ParticipantPadding 20
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing true
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+skinparam sequenceGroupHeaderFontStyle bold
+
+skinparam sequence {
+    ArrowColor darkgreen
+    LifeLineBorderColor black
+    LifeLineBorderThickness 2.5
+    LifeLineBackgroundColor #85C1E9
+    GroupBorderColor #5D6D7E
+    GroupBodyBackgroundColor #FBFCFC
+    GroupHeaderFontColor black
+    GroupBackgroundColor #CDCDCD
+}
+skinparam participant {
+    BackgroundColor #85C1E9
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+skinparam actor {
+    BackgroundColor #85C1E9
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+skinparam database {
+    BackgroundColor #85C1E9
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+skinparam noteBackgroundColor #FFFFCC
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+
+skinparam shadowing false
+skinparam BackgroundColor white
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam defaultFontColor black
+skinparam roundcorner 6
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceLifeLineBackgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceBoxBackgroundColor white
+skinparam SequenceBoxBorderColor black
+skinparam SequenceMessageAlignment left
+skinparam PackageBackgroundColor white
+skinparam PackageBorderColor black
+skinparam PackageFontColor black
+skinparam ComponentBackgroundColor white
+skinparam ComponentBorderColor black
+skinparam ComponentFontColor black
+skinparam CloudBackgroundColor white
+skinparam CloudBorderColor black
+skinparam CloudFontColor black
+skinparam FileBackgroundColor white
+skinparam FileBorderColor black
+skinparam FileFontColor black
+skinparam ClassBackgroundColor white
+skinparam ClassBorderColor black
+skinparam ClassFontColor black
+skinparam RectangleBackgroundColor white
+skinparam RectangleBorderColor black
+skinparam RectangleFontColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+skinparam UseCaseBackgroundColor white
+skinparam UseCaseBorderColor black
+skinparam UseCaseFontColor black
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ActivityBackgroundColor white
+skinparam ActivityBorderColor black
+skinparam ActivityFontColor black
+skinparam DatabaseBackgroundColor white
+skinparam DatabaseBorderColor black
+skinparam DatabaseFontColor black
+skinparam NodeBackgroundColor white
+skinparam NodeBorderColor black
+skinparam NodeFontColor black
+skinparam InterfaceBackgroundColor white
+skinparam InterfaceBorderColor black
+skinparam InterfaceFontColor black
+skinparam PartitionBackgroundColor white
+skinparam PartitionBorderColor black
+skinparam PartitionFontColor black
+skinparam SwimlaneBackgroundColor white
+skinparam SwimlaneBorderColor black
+skinparam SwimlaneFontColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam NoteFontColor black
+skinparam FrameBackgroundColor white
+skinparam FrameBorderColor black
+skinparam FrameFontColor black
+skinparam FolderBackgroundColor white
+skinparam FolderBorderColor black
+skinparam FolderFontColor black
+skinparam ActivityDiamondBackgroundColor white
+skinparam ActivityDiamondBorderColor black
+skinparam ActivityBarColor black
+skinparam ActorBorderColor black
+skinparam ClassAttributeIconSize 0
+title Secuencia — Misión 3: Integrar la señal de texto y desplegar todos los modelos del curso
+
+actor "Equipo" as EQ
+participant "Repositorio\ndel grupo" as REP
+participant "Pipeline\n(GitHub Actions)" as PIP
+participant "Modelos de los\ntemas 10 a 14" as MOD
+participant "Consolidador" as CON
+participant "Sitio\n(GitHub Pages)" as WEB
+
+EQ -> REP : copiar la línea base y su guía de estudiantes
+EQ -> MOD : empaquetar cada modelo como módulo
+MOD --> REP : archivos de modelo y contrato JSON
+EQ -> PIP : programar el flujo diario
+PIP -> MOD : reentrenar o inferir
+MOD --> CON : probabilidades por activo
+PIP -> CON : señal de texto
+CON -> REP : recomendaciones con 4 o más señales
+REP -> WEB : publicar
+WEB --> EQ : demo operando la página
+
+@enduml

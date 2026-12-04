@@ -1,0 +1,5 @@
+﻿motor,cobertura,exactitud,exactitud_balanceada,F1_macro,exactitud_sobre_todos
+vader,0.677,0.705,0.659,0.649,0.477
+lm,0.35,0.544,0.656,0.52,0.191
+finbert,0.325,0.715,0.766,0.698,0.232
+llm,0.726,0.745,0.697,0.696,0.541

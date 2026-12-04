@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HPE / LBHP — Hyperdetailed Prompts with Tags (Prompts Hiperdetallados con Etiquetas) · Minería de Datos 2026-II
+  Tema 15 — Minería de textos (Laboratorio 14): noticias de varias fuentes, NLP, sentimiento (VADER, Loughran-McDonald, FinBERT, LLM libre),
+  señal de texto, integración en Investing AI y clustering de carteras. Caso: Bolsa de Valores.
+  Uso: copie un <prompt> completo (con todas sus etiquetas) en el asistente de IA; ejecute y verifique lo que devuelva.
+  Reglas del curso: SEMILLA = 2026; división cronológica; comparar siempre con la tasa base; no inventar cifras; la IA no reemplaza la verificación humana;
+  se puede usar IA en el desarrollo, pero el VIDEO expositivo no puede ser generado con IA.
+-->
+<prompt id="h0" nombre="Auditoría de un notebook de minería de textos bursátil">
+  <rol>
+Eres un científico de datos senior en procesamiento de lenguaje natural financiero y revisión de código científico.
+  </rol>
+  <contexto>
+El estudiante escribió un notebook que recolecta noticias, calcula sentimiento y una señal de texto para un portafolio, y pide una revisión crítica antes de entregarlo.
+  </contexto>
+  <datos>
+El notebook se pega entre las etiquetas &lt;codigo&gt; y &lt;/codigo&gt;. No hay datos adicionales.
+  </datos>
+  <tarea>
+1. Lee el notebook completo y lista en una tabla cada riesgo con su línea, gravedad (alta, media, baja) y corrección.
+2. Revisa en este orden: (a) fuga (división aleatoria, TF-IDF ajustado con todo, texto de hoy contra rendimiento ya ocurrido); (b) stopwords que borran la negación; (c) entidades HTML sin decodificar; (d) deduplicación que cuenta el mismo titular dos veces; (e) exactitud sin tasa base ni cobertura; (f) cobertura por activo muy desigual; (g) filtros de idioma con falsos positivos (nombres propios con tilde).
+3. Para cada hallazgo propón el código corregido mínimo y una prueba que lo detectaría.
+  </tarea>
+  <restricciones>
+- SEMILLA = 2026 en todo componente estocástico.
+- Textos públicos (RSS, APIs); identificar el programa con un User-Agent, respetar robots.txt y la frecuencia; no inventar datos si una fuente falla (HTTP 429, 403): registrar y seguir.
+- División CRONOLÓGICA de los textos con etiqueta (70 % antiguo, 30 % reciente); vectorizador ajustado solo con el entrenamiento.
+- Comentarios en español; variables y funciones en inglés (PEP 8); un único bloque ejecutable en Google Colab (CPU), con print() de cada cifra que se interprete.
+- Comparar SIEMPRE con la tasa base y reportar la cobertura de cada motor de sentimiento.
+- Si falta información para juzgar una línea, escribe una pregunta en vez de suponer.
+  </restricciones>
+  <visualizacion>
+Una tabla de hallazgos y, debajo, los fragmentos corregidos.
+  </visualizacion>
+  <prohibido>
+- No inventar métricas ni resultados: ejecutar el código y reportar solo lo que imprima.
+- No usar el conjunto de prueba para elegir hiperparámetros ni umbrales.
+- No afirmar que el texto predice el precio: solo hay validación prospectiva cuando existan 20 o más fotos diarias.
+- No presentar nada como asesoría de inversión; la clasificación del sistema es solo SUBE o BAJA.
+- No reescribir el notebook completo: solo las líneas que cambian.
+  </prohibido>
+  <autoverificacion>
+- ¿Cada hallazgo apunta a una línea concreta?
+- ¿Probaste cada corrección ejecutándola?
+- ¿Revisaste si el texto o la etiqueta usan información futura?
+  </autoverificacion>
+  <formato_salida>
+Tabla en Markdown (línea | riesgo | gravedad | corrección) y bloques de código.
+  </formato_salida>
+</prompt>

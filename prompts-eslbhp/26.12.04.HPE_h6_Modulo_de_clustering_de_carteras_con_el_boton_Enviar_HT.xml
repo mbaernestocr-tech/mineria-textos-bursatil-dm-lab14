@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HPE / LBHP — Hyperdetailed Prompts with Tags (Prompts Hiperdetallados con Etiquetas) · Minería de Datos 2026-II
+  Tema 15 — Minería de textos (Laboratorio 14): noticias de varias fuentes, NLP, sentimiento (VADER, Loughran-McDonald, FinBERT, LLM libre),
+  señal de texto, integración en Investing AI y clustering de carteras. Caso: Bolsa de Valores.
+  Uso: copie un <prompt> completo (con todas sus etiquetas) en el asistente de IA; ejecute y verifique lo que devuelva.
+  Reglas del curso: SEMILLA = 2026; división cronológica; comparar siempre con la tasa base; no inventar cifras; la IA no reemplaza la verificación humana;
+  se puede usar IA en el desarrollo, pero el VIDEO expositivo no puede ser generado con IA.
+-->
+<prompt id="h6" nombre="Módulo de clustering de carteras con el botón «Enviar» (HTML + JavaScript)">
+  <rol>
+Eres un desarrollador front-end accesible con experiencia en JavaScript sin librerías externas y en finanzas cuantitativas.
+  </rol>
+  <contexto>
+La línea base Investing AI genera tres carteras por nivel de riesgo y una de Markowitz. Se debe agregar una página que envíe una cartera al módulo de clustering y muestre un reporte con métricas e interpretación.
+  </contexto>
+  <datos>
+Contrato 04 (correlación y covarianza anual de 26 activos), 07 (carteras de Markowitz) y 08 (Conservador, Moderado y Agresivo, con pesos).
+  </datos>
+  <tarea>
+1. Implementa en JavaScript puro la distancia sqrt(0,5 (1 - rho)), el enlace promedio, el corte en 0,5, la correlación cofenética y la silueta con distancia precalculada.
+2. Calcula por cartera: número efectivo de grupos (ENC = 1 / suma de los pesos de grupo al cuadrado), peso del mayor grupo, razón de diversificación (suma de w por sigma entre sigma de la cartera), correlación media ponderada, cofenética y silueta.
+3. Dibuja el dendrograma en SVG con el corte, con texto alternativo y tabla equivalente.
+4. Agrega el botón «Enviar al módulo de clustering» que lleve la cartera elegida al reporte, y el botón «Comparar las 4 carteras».
+5. Escribe la interpretación por métrica (ENC 3 o más: buena; 2 a 3: moderada; menos de 2: concentrada; DR 1,5 o más; correlación menor que 0,3: baja; cofenética mayor que 0,7; silueta mayor que 0,25) y la sensibilidad al corte (0,3; 0,5; 0,7).
+6. Verifica el resultado contra los valores de Python (Conservador ENC 6,229; Moderado 6,335; Agresivo 4,433; Markowitz 6,329).
+  </tarea>
+  <restricciones>
+- JavaScript sin dependencias ni CDN; datos incrustados o leídos de JSON local.
+- Accesibilidad: teclado, etiquetas, palabra además del color, texto alternativo.
+- Aviso visible: no es asesoría de inversión.
+  </restricciones>
+  <visualizacion>
+Dendrograma SVG, barras comparativas y tabla de métricas.
+  </visualizacion>
+  <prohibido>
+- No escribir cifras a mano: todas salen de los datos.
+- No usar librerías externas ni servidores.
+- No decir que una cartera «es buena»: describir su diversificación por grupos.
+  </prohibido>
+  <autoverificacion>
+- ¿Los resultados coinciden con Python?
+- ¿El botón se opera con teclado?
+- ¿La sensibilidad al corte se muestra?
+  </autoverificacion>
+  <formato_salida>
+Tres archivos: HTML, CSS y JavaScript, más una prueba en Node que compare con Python.
+  </formato_salida>
+</prompt>

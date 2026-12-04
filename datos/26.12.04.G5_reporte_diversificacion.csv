@@ -1,0 +1,5 @@
+﻿cartera,activos,grupos,ENC,peso_mayor_grupo,DR,corr_media_pond,cofenetica,silueta,volatilidad_anual_pct
+Conservador,13,9,6.229,0.239,2.426,0.092,0.869,0.175,9.319
+Moderado,9,9,6.335,0.236,2.135,0.026,0.865,,14.213
+Agresivo,8,6,4.433,0.33,1.551,0.285,0.941,0.154,26.695
+Markowitz (máx. Sharpe),9,9,6.329,0.222,2.152,0.029,0.895,,14.049

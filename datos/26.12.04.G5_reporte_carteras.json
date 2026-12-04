@@ -1,0 +1,165 @@
+{
+ "fecha": "2026-12-04",
+ "regla_corte_distancia": 0.5,
+ "carteras": {
+  "Conservador": {
+   "activos": 13,
+   "grupos": 9,
+   "ENC": 6.228998287868878,
+   "peso_mayor_grupo": 0.23945705626138347,
+   "DR": 2.426141518206953,
+   "corr_media_pond": 0.09185159318579653,
+   "cofenetica": 0.8688898505442801,
+   "silueta": 0.1753107175236775,
+   "volatilidad_anual_pct": 9.319339508196723
+  },
+  "Moderado": {
+   "activos": 9,
+   "grupos": 9,
+   "ENC": 6.3347657598503595,
+   "peso_mayor_grupo": 0.23573369514584527,
+   "DR": 2.1345701091272784,
+   "corr_media_pond": 0.02626385673234012,
+   "cofenetica": 0.8654775164924895,
+   "silueta": null,
+   "volatilidad_anual_pct": 14.212779746272137
+  },
+  "Agresivo": {
+   "activos": 8,
+   "grupos": 6,
+   "ENC": 4.432524552162427,
+   "peso_mayor_grupo": 0.3295624384238866,
+   "DR": 1.5510398646165735,
+   "corr_media_pond": 0.2845155552561632,
+   "cofenetica": 0.9409552354286426,
+   "silueta": 0.15372493226687037,
+   "volatilidad_anual_pct": 26.695264326958217
+  },
+  "Markowitz (máx. Sharpe)": {
+   "activos": 9,
+   "grupos": 9,
+   "ENC": 6.329319121970827,
+   "peso_mayor_grupo": 0.2221613999268772,
+   "DR": 2.1522675638059194,
+   "corr_media_pond": 0.02852480368497903,
+   "cofenetica": 0.8952577105686486,
+   "silueta": null,
+   "volatilidad_anual_pct": 14.04852802622247
+  }
+ },
+ "grupos": {
+  "Conservador": [
+   [
+    "XLU",
+    "XLRE"
+   ],
+   [
+    "XLV",
+    "XLP"
+   ],
+   [
+    "AAPL"
+   ],
+   [
+    "XLF"
+   ],
+   [
+    "XLK",
+    "QQQ"
+   ],
+   [
+    "META",
+    "XLC"
+   ],
+   [
+    "GOOGL"
+   ],
+   [
+    "MSFT"
+   ],
+   [
+    "XLE"
+   ]
+  ],
+  "Moderado": [
+   [
+    "NVDA"
+   ],
+   [
+    "EPU"
+   ],
+   [
+    "GOOGL"
+   ],
+   [
+    "META"
+   ],
+   [
+    "MSFT"
+   ],
+   [
+    "XLP"
+   ],
+   [
+    "XLU"
+   ],
+   [
+    "AAPL"
+   ],
+   [
+    "XLE"
+   ]
+  ],
+  "Agresivo": [
+   [
+    "FSM",
+    "EPU"
+   ],
+   [
+    "NVDA"
+   ],
+   [
+    "GOOGL",
+    "AMZN"
+   ],
+   [
+    "META"
+   ],
+   [
+    "MSFT"
+   ],
+   [
+    "AAPL"
+   ]
+  ],
+  "Markowitz (máx. Sharpe)": [
+   [
+    "NVDA"
+   ],
+   [
+    "EPU"
+   ],
+   [
+    "GOOGL"
+   ],
+   [
+    "META"
+   ],
+   [
+    "MSFT"
+   ],
+   [
+    "XLV"
+   ],
+   [
+    "XLU"
+   ],
+   [
+    "AAPL"
+   ],
+   [
+    "XLE"
+   ]
+  ]
+ }
+}
